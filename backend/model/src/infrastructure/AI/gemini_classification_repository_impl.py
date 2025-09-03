@@ -16,61 +16,42 @@ logger = logging.getLogger(__name__)
 genai.configure(api_key=settings.GEMINI_API_KEY)
 model = genai.GenerativeModel("gemini-1.5-flash")
 
+
 class GeminiClassificationRepositoryImpl(ClassificationRepository):
     def classify(self, email_data: Email) -> Classification:
+        template = Template(settings.CLASSIFICATION_PROMPT)
+        prompt = template.safe_substitute(
+            subject=email_data.subject,
+            text=email_data.text[:2000],
+            word_count=email_data.word_count,
+        )
+
+        response = model.generate_content(prompt)
+
+        result_text = response.text.split("```json")[1].split("```")[0].strip()
+
         try:
-            template = Template(settings.CLASSIFICATION_PROMPT)
-            prompt = template.safe_substitute(
-                subject=email_data.subject,
-                text=email_data.text[:2000], 
-                word_count=email_data.word_count
-            )
-
-            response = model.generate_content(prompt)
-
-            result_text = response.text.split("```json")[1].split("```")[0].strip()
-
-            try:
-                result = json.loads(result_text)
-                return Classification(**result)
-            except json.JSONDecodeError:
-                logger.warning("Erro no parse do JSON da OpenAI")
-                return Classification(
-                    is_productive=False,
-                    confidence=0.5,
-                    category="irrelevante",
-                    reasoning="Erro na análise automática"
-                )
-
-        except Exception as e:
-            logger.error(f"Erro na classificação OpenAI: {e}")
-            raise HTTPException(status_code=500, detail="Ocorreu um erro")
+            result = json.loads(result_text)
+            return Classification(**result)
+        except json.JSONDecodeError:
+            logger.error("Erro no parse do JSON da Gemini")
+            raise ReferenceError("Erro no parse do JSON da Gemini")
 
     def generate_suggestions(self, email_data: Email) -> List[Suggestion]:
+        template = Template(settings.SUGGESTION_GENERATION_PROMPT)
+        prompt = template.safe_substitute(
+            email_text=email_data.text,
+        )
+
+        response = model.generate_content(prompt)
+
+        result_text = response.text.split("```json")[1].split("```")[0].strip()
+
         try:
-            template = Template(settings.SUGGESTION_GENERATION_PROMPT)
-            prompt = template.safe_substitute(
-                email_text=email_data.text,
-            )
+            result = json.loads(result_text)
+            suggestionMap = map(lambda suggestion: Suggestion(**suggestion), result)
 
-            response = model.generate_content(prompt)
-
-            result_text = response.text.split("```json")[1].split("```")[0].strip()
-
-            try:
-                result = json.loads(result_text)
-                suggestionMap = map(lambda suggestion: Suggestion(**suggestion), result)
-
-                return list(suggestionMap)
-            except json.JSONDecodeError:
-                logger.warning("Erro no parse do JSON da OpenAI")
-                return Classification(
-                    is_productive=False,
-                    confidence=0.5,
-                    category="irrelevante",
-                    reasoning="Erro na análise automática"
-                )
-
-        except Exception as e:
-            logger.error(f"Erro na classificação OpenAI: {e}")
-            raise HTTPException(status_code=500, detail="Ocorreu um erro")
+            return list(suggestionMap)
+        except json.JSONDecodeError:
+            logger.error("Erro no parse do JSON da Gemini")
+            raise ReferenceError("Erro no parse do JSON da Gemini")
