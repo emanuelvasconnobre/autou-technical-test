@@ -55,7 +55,6 @@ class GeminiClassificationRepositoryImpl(ClassificationRepository):
 
             response = model.generate_content(prompt)
 
-            print(response.text)
             result_text = response.text.split("```json")[1].split("```")[0].strip()
 
             try:
