@@ -13,7 +13,8 @@ def get_file_content(path: str) -> str:
         raise RuntimeError(f"Erro ao ler o arquivo {path}: {e}")
 
 class Settings:
-    PORT: int = int(os.getenv("PORT", 8001))
+    PORT: int = int(os.getenv("PORT", 8000))
+    HOST: str = os.getenv("HOST", "127.0.0.1")
     APP_NAME: str = os.getenv("APP_NAME", "DefaultApp")
     APP_ENV: str = os.getenv("APP_ENV", "development")
     APP_VERSION: str = os.getenv("APP_VERSION", "1.0.0")

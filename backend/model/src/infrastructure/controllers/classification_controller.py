@@ -13,7 +13,6 @@ from infrastructure.AI.gemini_classification_repository_impl import (
 
 from fastapi import APIRouter, HTTPException
 import logging
-from math import ceil
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -39,7 +38,7 @@ async def classify_email(email_data: EmailData):
         confidence_sum = sum(
             suggestion.confidence for suggestion in suggestions_generation_response
         )
-        confidence_ratio = round(confidence_sum / len(suggestions_generation_response))
+        confidence_ratio = round(confidence_sum / len(suggestions_generation_response), 1)
 
         suggestion_obj = GenerateSuggestionsResponse(
             confidence_ratio=confidence_ratio, content=suggestions_generation_response

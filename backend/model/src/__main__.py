@@ -21,4 +21,4 @@ app.add_middleware(
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, port=settings.PORT)
+    uvicorn.run(app, host=settings.HOST, port=settings.PORT)
