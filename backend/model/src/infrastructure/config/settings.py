@@ -18,6 +18,7 @@ class Settings:
     APP_NAME: str = os.getenv("APP_NAME", "DefaultApp")
     APP_ENV: str = os.getenv("APP_ENV", "development")
     APP_VERSION: str = os.getenv("APP_VERSION", "1.0.0")
+    MAX_FILE_SIZE_BYTES: int = int(os.getenv("MAX_FILE_SIZE_BYTES", 2 * 1024 * 1024)) # 5 MB
     CLASSIFICATION_PROMPT: str = get_file_content("classification_prompt.txt")
     SUGGESTION_GENERATION_PROMPT: str = get_file_content("suggestion_generation_prompt.txt")
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")

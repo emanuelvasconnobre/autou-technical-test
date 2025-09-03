@@ -1,8 +1,14 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, field_validator, Field
 from typing import Optional
 
+
 class EmailData(BaseModel):
-    text: str
-    subject: str
+    text: str = Field(..., description="Texto do email")
+    subject: Optional[str] = ""
     word_count: int
-    sender_domain: Optional[str] = None
+
+    @field_validator("text")
+    def text_cannot_be_empty(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("Texto do email não pode estar vazio")
+        return v
