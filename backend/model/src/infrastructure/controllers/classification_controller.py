@@ -39,7 +39,7 @@ async def classify_email(email_data: EmailData):
         confidence_sum = sum(
             suggestion.confidence for suggestion in suggestions_generation_response
         )
-        confidence_ratio = ceil(confidence_sum / len(suggestions_generation_response))
+        confidence_ratio = round(confidence_sum / len(suggestions_generation_response))
 
         suggestion_obj = GenerateSuggestionsResponse(
             confidence_ratio=confidence_ratio, content=suggestions_generation_response
