@@ -23,7 +23,6 @@ export class InternalClassifyUsecase implements Usecase {
         error: undefined
       };
     } catch (e) {
-      console.log(e)
       return {
         data: null,
         success: false,
