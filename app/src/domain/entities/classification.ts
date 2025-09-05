@@ -3,6 +3,6 @@ export class Classification {
     public is_productive: boolean,
     public confidence: number,
     public category: string,
-    public reasoning?: string
+    public reasoning: string
   ) {}
 }

@@ -1,5 +1,6 @@
+import ChatPage from "@/presentation/components/pages/ChatPage";
 import { FC } from "react";
 
-const ChatPage: FC = () => <></>;
+const Page: FC = () => <ChatPage />;
 
-export default ChatPage;
+export default Page;
