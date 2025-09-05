@@ -8,8 +8,8 @@ const Navbar = () => {
       <div className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-2">
-            <Mail className="w-8 h-8 text-sky-400" />
-            <span className="text-xl font-bold text-white">EmailAnalyzer</span>
+            <Mail className="w-6 h-6 min-sm:w-8 min-sm:h-8 text-sky-400" />
+            <span className="text-sm min-sm:text-xl font-bold text-white ">EmailAnalyzer</span>
           </Link>
           <div className="flex space-x-6">
             <NavLink href="/">Home</NavLink>

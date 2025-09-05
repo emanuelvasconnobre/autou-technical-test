@@ -10,7 +10,7 @@ const AboutSection = ({ technologies }: Props) => (
       <div className="bg-gradient-to-r from-white/5 to-white/0 backdrop-blur-sm rounded-3xl border border-white/10 p-12">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-3xl font-bold text-white mb-6">
+            <h2 className="text-xl min-sm:text-3xl font-bold text-white mb-6">
               Sobre o projeto
             </h2>
             <p className="text-gray-300 leading-relaxed mb-6">
@@ -28,7 +28,7 @@ const AboutSection = ({ technologies }: Props) => (
             </p>
           </div>
           <div>
-            <h3 className="text-xl font-semibold text-white mb-6">
+            <h3 className="text-lg min-sm:text-xl font-semibold text-white mb-6">
               Tecnologias usadas
             </h3>
             <div className="flex flex-wrap gap-3">

@@ -18,7 +18,7 @@ const ResponseMessageCard: FC<Props> = ({ message }) => (
             <XCircle className="w-6 h-6 text-red-400" />
           )}
           <span
-            className={`font-semibold text-lg ${
+            className={`font-semibold text-md min-sm:text-lg ${
               message.context.isProductive ? "text-green-400" : "text-red-400"
             }`}
           >

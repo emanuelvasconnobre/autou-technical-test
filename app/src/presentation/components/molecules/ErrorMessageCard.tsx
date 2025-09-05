@@ -11,7 +11,7 @@ const ErrorMessageCard: FC<Props> = ({ message }) => (
       <div className="flex items-start space-x-3">
         <div>
           <p className="font-medium mb-2">Erro</p>
-          <p className="text-red-100 text-sm">
+          <p className="text-red-100 text-xs min-sm:text-sm">
             {message.context.message}
           </p>
         </div>

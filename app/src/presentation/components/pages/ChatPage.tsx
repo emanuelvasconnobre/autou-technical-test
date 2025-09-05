@@ -156,11 +156,11 @@ const ChatPage: FC = () => {
           <div className="max-w-5xl mx-auto px-6 py-8">
             {messages.length === 0 ? (
               <div className="text-center py-16">
-                <Mail className="w-16 h-16 text-sky-400 mx-auto mb-6" />
-                <h2 className="text-2xl font-bold text-white mb-4">
+                <Mail className="w-10 h-10 min-sm:w-16 min-sm:h-16 text-sky-400 mx-auto mb-6" />
+                <h2 className="text-lg min-sm:text-2xl font-bold text-white mb-4">
                   Analista de produtividade
                 </h2>
-                <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
+                <p className="text-gray-300 text-md min-sm:text-lg mb-8 max-w-2xl mx-auto">
                   Faça o upload de um email ou cole seu conteúdo para analisar
                   seu nível de produtividade.
                 </p>

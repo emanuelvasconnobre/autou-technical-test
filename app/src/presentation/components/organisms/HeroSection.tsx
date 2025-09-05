@@ -15,13 +15,13 @@ const HeroSection: FC = () => (
         </div>
       </div>
 
-      <h1 className="text-5xl md:text-7xl font-bold text-white mb-8 leading-tight">
+      <h1 className="text-3xl min-sm:text-5xl md:text-7xl font-bold text-white mb-8 leading-tight">
         <span className="block text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">
           EmailAnalyzer
         </span>
       </h1>
 
-      <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+      <p className="text-lg min-sm:text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
         Um sistema inteligente que analisa o conteúdo de e-mails para
         identificar níveis de produtividade, fornece explicações detalhadas e
         sugere respostas automáticas utilizando tecnologias avançadas de IA.
