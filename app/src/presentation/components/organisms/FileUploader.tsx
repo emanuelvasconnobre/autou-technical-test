@@ -42,8 +42,8 @@ const FileUploader: FC<Props> = ({ onFileSelect, isUploading }) => {
     <div
       className={`border-2 border-dashed rounded-xl p-8 text-center transition-all ${
         dragActive
-          ? "border-purple-400 bg-purple-500/10"
-          : "border-gray-600 hover:border-purple-500"
+          ? "border-sky-400 bg-sky-500/10"
+          : "border-gray-600 hover:border-sky-500"
       } ${isUploading ? "opacity-50 pointer-events-none" : ""}`}
       onDragEnter={handleDrag}
       onDragLeave={handleDrag}
@@ -61,7 +61,7 @@ const FileUploader: FC<Props> = ({ onFileSelect, isUploading }) => {
       <div className="flex flex-col items-center space-y-4">
         {isUploading ? (
           <>
-            <Loader2 className="w-12 h-12 text-purple-400 animate-spin" />
+            <Loader2 className="w-12 h-12 text-sky-400 animate-spin" />
             <p className="text-gray-300">Processando arquivo...</p>
           </>
         ) : (
@@ -75,7 +75,7 @@ const FileUploader: FC<Props> = ({ onFileSelect, isUploading }) => {
             </div>
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-500 transition-colors"
+              className="px-6 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-500 transition-colors"
             >
               Selecionar arquivo
             </button>

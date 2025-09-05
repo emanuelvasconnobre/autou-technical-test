@@ -4,6 +4,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 
 import { File, Files, IncomingForm } from "formidable";
 import { WinstonLogger } from "@/infrastructure/winston";
+import { readFileSync } from "fs";
 
 export const config = {
   api: {
@@ -42,7 +43,7 @@ async function POST(req: NextApiRequest, res: NextApiResponse) {
 
   const file = files[0];
   const fileObject = {
-    content: Buffer.from(file.filepath ? file.filepath : ""),
+    content: Buffer.from(readFileSync(file.filepath)),
     filename: file.originalFilename || "unknown",
   };
 

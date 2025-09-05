@@ -25,13 +25,13 @@ const ResponseMessageCard: FC<Props> = ({ message }) => (
             {message.context.isProductive ? "Email produtivo" : "Email não produtivo"}
           </span>
           <span className="text-gray-400 text-sm">
-            {message.context.confidence}% confiança
+            {message.context.confidence}% de confiança
           </span>
         </div>
 
         <div className="bg-white/5 rounded-xl p-4">
           <h3 className="text-white font-semibold mb-3 flex items-center">
-            <AlertCircle className="w-5 h-5 mr-2 text-purple-400" />
+            <AlertCircle className="w-5 h-5 mr-2 text-sky-400" />
             Análise do conteúdo
           </h3>
           <p className="text-gray-300 leading-relaxed">{message.context.reasoning}</p>

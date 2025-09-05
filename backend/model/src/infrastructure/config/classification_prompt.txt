@@ -25,13 +25,13 @@ CATEGORIAS:
 - spam_marketing: Propaganda, marketing, spam
 - irrelevante: Conteúdo sem valor agregado
 
-Analise o seguinte email e responda APENAS em formato JSON:
+Responda APENAS em formato JSON com a seguinte estrutura:
 
 {
     "is_productive": true/false,
     "confidence": 0.0-1.0,
     "category": "categoria_escolhida",
-    "reasoning": "explicação breve em português"
+    "reasoning": "explique em linguagem natural, de forma breve e humana, como se estivesse justificando sua análise para um colega"
 }
 
 EMAIL PARA ANÁLISE:

@@ -12,7 +12,10 @@ export class InternalClassifyUsecase implements Usecase {
   async execute(
     properties: UsecaseProperties
   ): Promise<
-    UsecaseResult<InternalClassificationRepository.ClassifyResponse, APIRequestError>
+    UsecaseResult<
+      InternalClassificationRepository.ClassifyResponse,
+      APIRequestError
+    >
   > {
     try {
       const result = await this.repository.classify(properties);
@@ -20,7 +23,7 @@ export class InternalClassifyUsecase implements Usecase {
       return {
         data: result,
         success: true,
-        error: undefined
+        error: undefined,
       };
     } catch (e) {
       return {

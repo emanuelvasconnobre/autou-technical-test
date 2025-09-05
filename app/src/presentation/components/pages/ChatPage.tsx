@@ -156,7 +156,7 @@ const ChatPage: FC = () => {
           <div className="max-w-5xl mx-auto px-6 py-8">
             {messages.length === 0 ? (
               <div className="text-center py-16">
-                <Mail className="w-16 h-16 text-purple-400 mx-auto mb-6" />
+                <Mail className="w-16 h-16 text-sky-400 mx-auto mb-6" />
                 <h2 className="text-2xl font-bold text-white mb-4">
                   Analista de produtividade
                 </h2>
@@ -174,7 +174,7 @@ const ChatPage: FC = () => {
                   <div className="flex justify-start">
                     <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 shadow-lg">
                       <div className="flex items-center space-x-3">
-                        <Loader2 className="w-5 h-5 text-purple-400 animate-spin" />
+                        <Loader2 className="w-5 h-5 text-sky-400 animate-spin" />
                         <span className="text-gray-300">
                           Analisando conteúdo...
                         </span>
@@ -195,7 +195,7 @@ const ChatPage: FC = () => {
                 <button
                   onClick={() => setOpen(true)}
                   disabled={isUploading}
-                  className="px-6 py-3 bg-purple-600 text-white rounded-xl hover:bg-purple-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
+                  className="px-6 py-3 bg-sky-600 text-white rounded-xl hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
                 >
                   <Paperclip className="w-5 h-5" />
                 </button>
@@ -204,14 +204,14 @@ const ChatPage: FC = () => {
                   onChange={(e) => setTextInput(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Por favor cole aqui o conteúdo do seu email..."
-                  className="flex-1 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 resize-none"
+                  className="flex-1 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-sky-400 resize-none"
                   rows={3}
                   disabled={isUploading}
                 />
                 <button
                   onClick={handleTextSubmit}
                   disabled={!textInput.trim() || isUploading}
-                  className="px-6 py-3 bg-purple-600 text-white rounded-xl hover:bg-purple-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
+                  className="px-6 py-3 bg-sky-600 text-white rounded-xl hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
                 >
                   <Send className="w-5 h-5" />
                   <span>Analisar</span>

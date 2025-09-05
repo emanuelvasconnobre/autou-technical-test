@@ -20,9 +20,9 @@ const SuggestionCard: FC<Props> = ({ suggestion, index }) => {
   };
 
   return (
-    <div className="bg-white/5 border border-white/10 rounded-lg p-4 hover:border-purple-400/30 transition-colors">
+    <div className="bg-white/5 border border-white/10 rounded-lg p-4 hover:border-sky-400/30 transition-colors">
       <div className="flex justify-between items-start mb-3">
-        <span className="text-purple-400 font-medium text-sm">
+        <span className="text-sky-400 font-medium text-sm">
           Sugestão {index}
         </span>
         <button

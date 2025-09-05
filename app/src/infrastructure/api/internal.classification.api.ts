@@ -1,3 +1,4 @@
+"use-client";
 import axios, { AxiosError } from "axios";
 import FormData from "form-data";
 import { APIRequestError } from "../errors";
@@ -58,11 +59,16 @@ export namespace InternalClassificationAPI {
   ): Promise<ClassificationResponse> {
     try {
       const formData = new FormData();
-      formData.append("file", dto.file, dto.filename);
+      formData.append("file", dto.file);
 
       const response = await api.post<ClassificationResponse>(
         "/chat/file",
-        formData
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
       );
 
       return response.data;

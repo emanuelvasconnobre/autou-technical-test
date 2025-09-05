@@ -7,7 +7,7 @@ type Props = {
 
 const ErrorMessageCard: FC<Props> = ({ message }) => (
   <div className="flex justify-start mb-4">
-    <div className="max-w-3xl bg-red-600 text-white rounded-2xl px-6 py-4 shadow-lg">
+    <div className="max-w-3xl bg-red-500 text-white rounded-2xl px-6 py-4 shadow-lg">
       <div className="flex items-start space-x-3">
         <div>
           <p className="font-medium mb-2">Erro</p>

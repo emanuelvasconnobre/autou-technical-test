@@ -11,7 +11,7 @@ async def exception_handler(request: Request, exc: Exception):
         content={
             "error": True,
             "status_code": 500,
-            "detail": "Ocorreu um Erro interno no servidor",
+            "detail": "Ocorreu um erro interno no servidor",
             "path": str(request.url),
         },
     )
