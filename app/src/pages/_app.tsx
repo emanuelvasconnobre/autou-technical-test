@@ -1,6 +1,6 @@
 import type { AppProps } from "next/app";
 import "@/styles/globals.css";
-import Layout from "@/presentation/components/Layout";
+import Layout from "@/presentation/components/templates/Layout";
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
