@@ -14,7 +14,7 @@ const NavLink = ({ href, children }: NavLinkProps) => {
   return (
     <Link
       href={href}
-      className={`px-4 py-2 rounded-lg transition-all ${
+      className={`text-xs min-sm:text-base px-4 py-2 rounded-lg transition-all ${
         isActive
           ? "bg-sky-600 text-white"
           : "text-gray-300 hover:text-white hover:bg-white/5"

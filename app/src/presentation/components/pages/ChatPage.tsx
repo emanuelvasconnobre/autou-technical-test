@@ -191,11 +191,11 @@ const ChatPage: FC = () => {
         <div className="border-t border-white/10 bg-white/5 backdrop-blur-md">
           <div className="max-w-5xl mx-auto px-6 py-6">
             <div className="space-y-4">
-              <div className="flex space-x-3">
+              <div className="flex space-x-2 min-sm:space-x-3">
                 <button
                   onClick={() => setOpen(true)}
                   disabled={isUploading}
-                  className="px-6 py-3 bg-sky-600 text-white rounded-xl hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
+                  className="px-4 min-md:px-6 py-3 bg-sky-600 text-white rounded-xl hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
                 >
                   <Paperclip className="w-5 h-5" />
                 </button>
@@ -204,14 +204,14 @@ const ChatPage: FC = () => {
                   onChange={(e) => setTextInput(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Por favor cole aqui o conteúdo do seu email..."
-                  className="flex-1 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-sky-400 resize-none"
-                  rows={3}
+                  className="flex-1 text-xs min-sm:text-base bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-sky-400 resize-none"
+                  rows={2}
                   disabled={isUploading}
                 />
                 <button
                   onClick={handleTextSubmit}
                   disabled={!textInput.trim() || isUploading}
-                  className="px-6 py-3 bg-sky-600 text-white rounded-xl hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
+                  className="px-4 min-md:px-6 py-3 bg-sky-600 text-white rounded-xl hover:bg-sky-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
                 >
                   <Send className="w-5 h-5" />
                   <span>Analisar</span>

@@ -5,11 +5,11 @@ import { FC } from "react";
 import SolutionLink from "../atoms/SolutionLink";
 
 const HeroSection: FC = () => (
-  <section className="relative px-6 py-20">
+  <section className="relative px-6 py-12 min-sm:py-20">
     <div className="max-w-6xl mx-auto text-center">
       <div className="inline-block p-1 bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full mb-6">
         <div className="bg-slate-900 rounded-full px-6 py-2">
-          <span className="text-sm text-sky-300 font-medium">
+          <span className="text-xs min-sm:text-sm text-sky-300 font-medium">
             Case técnico AutoU
           </span>
         </div>
