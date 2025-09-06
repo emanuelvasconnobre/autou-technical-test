@@ -1,7 +1,9 @@
-from fastapi import APIRouter
+from fastapi import FastAPI
 
-router = APIRouter()
+sub_app = FastAPI()
+BASE_PATH = "/health"
 
-@router.get("/health")
+
+@sub_app.get("/")
 async def health_check():
     return {"status": "healthy", "service": "file_processor_api"}

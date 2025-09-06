@@ -5,21 +5,24 @@ from application.services.classification_service import (
     process_email_file_service,
 )
 
-from fastapi import APIRouter, HTTPException, UploadFile
+from application.middleware.app_key_middleware import APIKeyMiddleware
+from fastapi import FastAPI, UploadFile
 import logging
 
-router = APIRouter()
+sub_app = FastAPI()
+sub_app.add_middleware(APIKeyMiddleware)
+BASE_PATH="/classify"
+
 logger = logging.getLogger(__name__)
 
-
-@router.post("/classify/text", response_model=ClassificationResponse)
+@sub_app.post("/text", response_model=ClassificationResponse)
 async def classify_email(email_data: EmailData):
     response = await classify_email_service(email_data)
 
     return response
 
 
-@router.post("/classify/file", response_model=ClassificationResponse)
+@sub_app.post("/file", response_model=ClassificationResponse)
 async def classify_email(file: UploadFile):
     email_data = await process_email_file_service(file)
 

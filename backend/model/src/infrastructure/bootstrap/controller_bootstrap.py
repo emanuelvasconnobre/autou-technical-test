@@ -9,5 +9,5 @@ def bootstrap_controllers(app: FastAPI):
 
     for _, module_name, _ in pkgutil.iter_modules(package.__path__):
         module = importlib.import_module(f"{package_name}.{module_name}")
-        if hasattr(module, "router"):
-            app.include_router(module.router)
+        if hasattr(module, "sub_app") and hasattr(module, "BASE_PATH"):
+            app.mount(module.BASE_PATH, module.sub_app)
