@@ -1,5 +1,5 @@
-export interface ILogger {
-  info(message: string, meta?: any): void;
-  warn(message: string, meta?: any): void;
-  error(message: string, meta?: any): void;
+export interface ILogger<M = PseudoAny> {
+  info(message: string, meta?: M): void;
+  warn(message: string, meta?: M): void;
+  error(message: string, meta?: M): void;
 }

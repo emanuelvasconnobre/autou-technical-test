@@ -1,5 +1,3 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { FC } from "react";
 import SolutionLink from "../atoms/SolutionLink";
 

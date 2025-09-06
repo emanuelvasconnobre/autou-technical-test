@@ -30,15 +30,15 @@ class WinstonLogger implements ILogger {
     return WinstonLogger.instance;
   }
 
-  info(message: string, meta?: any) {
+  info(message: string, meta?: PseudoAny) {
     this.logger.info(message, meta);
   }
 
-  warn(message: string, meta?: any) {
+  warn(message: string, meta?: PseudoAny) {
     this.logger.warn(message, meta);
   }
 
-  error(message: string, meta?: any) {
+  error(message: string, meta?: PseudoAny) {
     this.logger.error(message, meta);
   }
 }

@@ -1,22 +1,21 @@
-import { InternalClassificationRepository } from "@/domain/repositories";
+import {
+  InternalClassificationRepositoryInterface,
+  InternalClassifyDTO,
+  InternalClassifyResponse,
+} from "@/domain/repositories/internal.classification.repository";
 import { APIRequestError } from "@/infrastructure/errors";
 import { Usecase, UsecaseResult } from "@/shared/interfaces";
 
-type UsecaseProperties = InternalClassificationRepository.ClassifyDTO;
+type UsecaseProperties = InternalClassifyDTO;
 
 export class InternalClassifyUsecase implements Usecase {
   constructor(
-    private readonly repository: InternalClassificationRepository.ClassificationRepositoryInterface
+    private readonly repository: InternalClassificationRepositoryInterface
   ) {}
 
   async execute(
     properties: UsecaseProperties
-  ): Promise<
-    UsecaseResult<
-      InternalClassificationRepository.ClassifyResponse,
-      APIRequestError
-    >
-  > {
+  ): Promise<UsecaseResult<InternalClassifyResponse, APIRequestError>> {
     try {
       const result = await this.repository.classify(properties);
 

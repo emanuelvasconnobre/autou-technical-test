@@ -1,27 +1,34 @@
-import { InternalClassificationRepository } from "@/domain/repositories/internal.classification.repository";
-import { InternalClassificationAPI } from "../api/internal.classification.api";
+import {
+  InternalClassificationRepositoryInterface,
+  InternalClassifyDTO,
+  InternalClassifyResponse,
+} from "@/domain/repositories/internal.classification.repository";
+import {
+  internalClassifyByFile,
+  internalClassifyByText,
+} from "../api/internal.classification.api";
 
 export class InternalClassificationRepositoryImpl
-  implements InternalClassificationRepository.ClassificationRepositoryInterface
+  implements InternalClassificationRepositoryInterface
 {
-  async classify(
-    dto: InternalClassificationRepository.ClassifyDTO
-  ): Promise<InternalClassificationRepository.ClassifyResponse> {
+  async classify(dto: InternalClassifyDTO): Promise<InternalClassifyResponse> {
     if (dto?.text) {
       const { text } = dto;
 
-      const apiResponse = await InternalClassificationAPI.classifyByText({
+      const apiResponse = await internalClassifyByText({
         text,
       });
 
       return apiResponse;
-    } else {
-      const apiResponse = await InternalClassificationAPI.classifyByFile({
-        file: dto.file!!.content,
-        filename: dto.file!!.filename,
+    } else if (dto.file) {
+      const apiResponse = await internalClassifyByFile({
+        file: dto.file.content,
+        filename: dto.file.filename,
       });
 
       return apiResponse;
     }
+
+    throw new Error("Ocorreu um erro ao receber os dados do usuário.");
   }
 }

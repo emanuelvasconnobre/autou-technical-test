@@ -1,22 +1,20 @@
 import { Classification, Suggestion } from "../entities";
 
-export namespace InternalClassificationRepository {
-  export type ClassifyDTO = {
-    text?: string;
-    file?: {
-      content: File;
-      filename: string;
-    };
+export type InternalClassifyDTO = {
+  text?: string;
+  file?: {
+    content: File;
+    filename: string;
   };
+};
 
-  export type ClassifyResponse = {
-    message: string;
-    data: Classification & {
-      suggestions: Suggestion[];
-    };
+export type InternalClassifyResponse = {
+  message: string;
+  data: Classification & {
+    suggestions: Suggestion[];
   };
+};
 
-  export interface ClassificationRepositoryInterface {
-    classify(dto: ClassifyDTO): Promise<ClassifyResponse>;
-  }
+export interface InternalClassificationRepositoryInterface {
+  classify(dto: InternalClassifyDTO): Promise<InternalClassifyResponse>;
 }

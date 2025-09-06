@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import SocialLinks from "../molecules/SocialLinks";
 import { FC } from "react";
 import SolutionLink from "../atoms/SolutionLink";

@@ -31,7 +31,7 @@ async function POST(req: NextApiRequest, res: NextApiResponse) {
       keepExtensions: true,
       multiples: false,
     });
-    form.parse(req, (err: any, fields: any, files: Files<string>) => {
+    form.parse(req, (err, fields, files: Files<string>) => {
       if (err) reject(err);
       resolve(files?.file);
     });

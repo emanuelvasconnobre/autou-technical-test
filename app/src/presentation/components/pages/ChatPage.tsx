@@ -47,16 +47,16 @@ const ChatPage: FC = () => {
       },
     });
 
-    if (response.success) {
+    if (response.success && response.data) {
       const responseMessage: Message = {
         id: Date.now() + 1,
         isUser: false,
         type: "response",
         context: {
-          isProductive: response.data!!.data.is_productive,
-          confidence: response.data!!.data.confidence * 100,
-          reasoning: response.data!!.data.reasoning,
-          suggestions: response.data!!.data.suggestions,
+          isProductive: response.data.data.is_productive,
+          confidence: response.data.data.confidence * 100,
+          reasoning: response.data.data.reasoning,
+          suggestions: response.data.data.suggestions,
         },
       };
 
@@ -101,16 +101,16 @@ const ChatPage: FC = () => {
       text: textInput,
     });
 
-    if (response.success) {
+    if (response.success && response.data) {
       const responseMessage: Message = {
         id: Date.now() + 1,
         isUser: false,
         type: "response",
         context: {
-          isProductive: response.data!!.data.is_productive,
-          confidence: response.data!!.data.confidence * 100,
-          reasoning: response.data!!.data.reasoning,
-          suggestions: response.data!!.data.suggestions,
+          isProductive: response.data.data.is_productive,
+          confidence: response.data.data.confidence * 100,
+          reasoning: response.data.data.reasoning,
+          suggestions: response.data.data.suggestions,
         },
       };
 

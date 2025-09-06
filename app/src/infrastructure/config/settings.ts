@@ -1,9 +1,10 @@
-const safeParseInt = (value: any) => {
+const safeParseInt = (value?: string) => {
   try {
     if (!value || typeof value !== "string") return value;
 
     return parseInt(value);
   } catch (e) {
+    console.log(e);
     return value;
   }
 };

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import TechBadge from "../atoms/TechBadge";
 import HeroSection from "../organisms/HeroSection";
 import { ArrowRight } from "lucide-react";
 import AboutSection from "../organisms/AboutSection";
