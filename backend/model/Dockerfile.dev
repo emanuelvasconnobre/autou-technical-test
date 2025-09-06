@@ -9,4 +9,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY --chown=appuser:appuser . .
 
 EXPOSE 8000
-CMD ["python", "-u", "src/__main__.py"]
+CMD ["python", "-u", "src/main.py"]

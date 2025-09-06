@@ -1,8 +1,8 @@
-name: email-classifier-api-prod
+name: email-classifier
 services:
-  app:
+  backend:
     build:
-      context: .
+      context: ./backend/model
       dockerfile: Dockerfile.prod
     ports:
       - "8000:8000"
@@ -16,3 +16,12 @@ services:
       retries: 3
       start_period: 5s
 
+  frontend:
+    build:
+      context: ./app
+      dockerfile: Dockerfile.prod
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    restart: always

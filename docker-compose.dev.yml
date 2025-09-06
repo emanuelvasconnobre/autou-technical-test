@@ -1,0 +1,25 @@
+name: email-classifier
+services:
+  backend:
+    build:
+      context: ./backend/model
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./backend/model/src:/app/src
+      - ./backend/model/requirements.txt:/app/requirements.txt
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=development
+
+  frontend:
+    build:
+      context: ./app
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./app:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
